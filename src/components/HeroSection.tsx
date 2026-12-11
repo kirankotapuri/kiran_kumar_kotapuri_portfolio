@@ -11,6 +11,7 @@ import {
   X,
   Activity,
   ExternalLink,
+  ArrowUpRight,
   GraduationCap,
 } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
@@ -80,10 +81,11 @@ export function HeroSection() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-2.5 text-sm font-medium text-mute transition-colors hover:text-ink"
+              className="btn-interactive inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-mute transition-colors hover:text-ink"
             >
               <GithubIcon className="h-4 w-4" />
               <span>GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-faint" />
             </a>
           </div>
 

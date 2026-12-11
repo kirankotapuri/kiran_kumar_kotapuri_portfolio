@@ -1,8 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Mail, Copy, Check, MapPin, FileText, CalendarCheck } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  Mail,
+  Copy,
+  Check,
+  MapPin,
+  FileText,
+  CalendarCheck,
+  ArrowUpRight,
+} from "lucide-react";
 import { LinkedinIcon } from "./BrandIcons";
 import { PROFILE } from "@/data/portfolio";
 
@@ -52,7 +60,7 @@ export function ContactSection() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-btn px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              className="btn-interactive inline-flex items-center gap-2 rounded-lg bg-btn px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
             >
               <Mail className="h-4 w-4" />
               <span>Email Me</span>
@@ -62,10 +70,11 @@ export function ContactSection() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-raised"
+              className="btn-interactive inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-raised"
             >
               <LinkedinIcon className="h-4 w-4 text-blue" />
               <span>LinkedIn</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-faint" />
             </a>
 
             <a
@@ -99,6 +108,23 @@ export function ContactSection() {
           </div>
         </motion.div>
       </div>
+      {/* Floating Copied! toast notification */}
+      <AnimatePresence>
+        {copied && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-green/40 bg-card px-4 py-2 text-xs font-medium text-ink shadow-xl"
+          >
+            <Check className="h-3.5 w-3.5 text-green" />
+            <span>Copied {PROFILE.email} to clipboard!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -7,6 +7,11 @@ export interface ProjectMetric {
   codeUrl?: string;
 }
 
+export interface FlowStep {
+  label: string;
+  detail: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -19,7 +24,7 @@ export interface ProjectItem {
   repoUrl?: string;
   accentKey: ProjectAccentKey;
   metrics: ProjectMetric[];
-  inlineFlow: string[];
+  inlineFlow: FlowStep[];
   deepDive: string[];
   techStack: string[];
   mermaidDiagram: string;
@@ -85,11 +90,31 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     inlineFlow: [
-      "WhatsApp Webhook",
-      "n8n Router",
-      "n8n LangChain + PGVector",
-      "PG Lock (90s)",
-      "Next.js + Recharts",
+      {
+        label: "WhatsApp Webhook",
+        detail:
+          "Meta Cloud API POSTs incoming text & voice payloads to /api/whatsapp/webhook, mapping phone_number_id to the tenant in osmida_clients.",
+      },
+      {
+        label: "n8n Router",
+        detail:
+          "3_whatsapp_router.json & 1_message_processor.json enforce quiet hours, check ai_bot_active, and route audio notes to Whisper STT.",
+      },
+      {
+        label: "n8n LangChain + PGVector",
+        detail:
+          "LangChain agent nodes query PGVector property/RERA embeddings and Postgres Chat Memory for context-aware buyer responses.",
+      },
+      {
+        label: "PG Lock (90s)",
+        detail:
+          "Table osmida_conversation_lock acquires a 90-second lock while osmida_message_buffer batches rapid messages over a 4s window to prevent duplicate AI replies.",
+      },
+      {
+        label: "Next.js + Recharts",
+        detail:
+          "RBAC-protected agency portal displays Recharts 3.9 analytics, lead transcripts, site visits, and AI Lead Coach closing tips.",
+      },
     ],
     deepDive: [
       "Eliminated duplicate/racing LLM replies under burst WhatsApp traffic using a 4s debounce buffer (osmida_message_buffer) and 90s lock (osmida_conversation_lock).",
@@ -135,11 +160,31 @@ export const PROJECTS: ProjectItem[] = [
       { label: "CLIP baseline AUC (diffusion)", value: "0.1579 AUC" },
     ],
     inlineFlow: [
-      "12 Browser Keyframes",
-      "Cloudflare Tunnel",
-      "Haar Face Crop",
-      "ResNet + CLIP + 2D FFT",
-      "GradCAM + Verdict",
+      {
+        label: "12 Browser Keyframes",
+        detail:
+          "HTML5 <video> + <canvas> extracts up to 12 evenly spaced JPEG keyframes in the browser, shrinking 250 MB videos to a ~500 KB payload.",
+      },
+      {
+        label: "Cloudflare Tunnel",
+        detail:
+          "Routes HTTPS inference requests from the Vercel Next.js UI to the containerized FastAPI server on free-tier infrastructure.",
+      },
+      {
+        label: "Haar Face Crop",
+        detail:
+          "OpenCV frontal-face Haar cascade crops the largest face with a 20% margin, falling back to an upper-center square crop if missed.",
+      },
+      {
+        label: "ResNet + CLIP + 2D FFT",
+        detail:
+          "Stacks frames into a single [N, 3, 224, 224] batch across ResNet50 (2048-d), CLIP ViT-B/32 (512-d), and RadialFrequencyExtractor (32-bin 2D FFT).",
+      },
+      {
+        label: "GradCAM + Verdict",
+        detail:
+          "DiffusionAwareFusionClassifier outputs calibrated probabilities alongside selective ResNet50 layer4[-1] GradCAM and 128×128 inferno FFT maps.",
+      },
     ],
     deepDive: [
       "Closed the diffusion gap: 0.1579 AUC to 90.31% validation accuracy by adding a 2D FFT branch (RadialFrequencyExtractor + DiffusionAwareFusionClassifier).",
@@ -185,11 +230,31 @@ export const PROJECTS: ProjectItem[] = [
       { label: "Payments & Comms", value: "Razorpay + MSG91" },
     ],
     inlineFlow: [
-      "Customer Booking",
-      "Razorpay + MSG91",
-      "Locality-to-Hub Match",
-      "Partner PWA (scrypt)",
-      "Admin Ops + AI Triage",
+      {
+        label: "Customer Booking",
+        detail:
+          "Next.js App Router flow (/book) lets Nellore customers select services (₹199/hr), locality, slot, and cash or online payment.",
+      },
+      {
+        label: "Razorpay + MSG91",
+        detail:
+          "Creates Razorpay orders/payment links with signature verification and sends OTP + booking confirmations via MSG91 and WhatsApp Cloud API.",
+      },
+      {
+        label: "Locality-to-Hub Match",
+        detail:
+          "lib/partnerMatching.ts ranks approved, online partners deterministically by direct locality match, hub proximity, rating, and completed jobs.",
+      },
+      {
+        label: "Partner PWA (scrypt)",
+        detail:
+          "Secured with 4-digit scrypt PINs, timing-safe checks, 12h HttpOnly SameSite=Strict cookies, DB lockouts, and API-level OTP redaction.",
+      },
+      {
+        label: "Admin Ops + AI Triage",
+        detail:
+          "Operations dashboard manages bookings, workers, finance, and Anthropic-assisted complaint triage with deterministic fallbacks.",
+      },
     ],
     deepDive: [
       "Automated end-to-end service dispatch across 3 Next.js 16 portals (Customer, Partner PWA, Admin Ops) and 30 API routes using locality-to-hub partner matching.",

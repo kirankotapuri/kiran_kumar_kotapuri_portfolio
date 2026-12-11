@@ -49,6 +49,7 @@ const ACCENT_STYLES: Record<
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [archModalOpen, setArchModalOpen] = useState(false);
   const [showAllBullets, setShowAllBullets] = useState(false);
+  const [selectedStepIdx, setSelectedStepIdx] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const visibleBullets = showAllBullets
@@ -71,7 +72,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     <div className="border-t border-line pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-faint">
-          System Architecture
+          System Architecture · Click any step
         </span>
         <button
           type="button"
@@ -84,31 +85,71 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {project.inlineFlow.map((node, idx) => (
-          <React.Fragment key={node}>
-            <motion.span
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.25, delay: idx * 0.07 }}
-              className="rounded-md bg-raised px-3 py-1.5 font-mono text-xs text-ink"
-            >
-              {node}
-            </motion.span>
-            {idx < project.inlineFlow.length - 1 && (
-              <motion.span
-                initial={prefersReducedMotion ? false : { opacity: 0, scaleX: 0 }}
-                whileInView={{ opacity: 1, scaleX: 1 }}
+        {project.inlineFlow.map((step, idx) => {
+          const isSelected = selectedStepIdx === idx;
+          return (
+            <React.Fragment key={step.label}>
+              <motion.button
+                type="button"
+                onClick={() =>
+                  setSelectedStepIdx((prev) => (prev === idx ? null : idx))
+                }
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.2, delay: idx * 0.07 + 0.04 }}
-                className="inline-flex origin-left"
+                transition={{ duration: 0.25, delay: idx * 0.07 }}
+                className={`cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs transition-colors ${
+                  isSelected
+                    ? "border border-blue bg-blue/15 text-ink"
+                    : "border border-transparent bg-raised text-ink hover:border-line-strong"
+                }`}
               >
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-blue" />
-              </motion.span>
-            )}
-          </React.Fragment>
-        ))}
+                {step.label}
+              </motion.button>
+              {idx < project.inlineFlow.length - 1 && (
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scaleX: 0 }
+                  }
+                  whileInView={{ opacity: 1, scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.2, delay: idx * 0.07 + 0.04 }}
+                  className="inline-flex origin-left"
+                >
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-blue" />
+                </motion.span>
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
+
+      <AnimatePresence>
+        {selectedStepIdx !== null && project.inlineFlow[selectedStepIdx] && (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.18 }}
+            className="mt-3 flex items-start justify-between gap-3 rounded-lg border border-line bg-raised p-3.5 text-xs leading-relaxed text-mute"
+          >
+            <div>
+              <span className="font-mono font-semibold text-blue">
+                {project.inlineFlow[selectedStepIdx].label}:{" "}
+              </span>
+              <span>{project.inlineFlow[selectedStepIdx].detail}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedStepIdx(null)}
+              aria-label="Close step detail"
+              className="shrink-0 cursor-pointer text-faint hover:text-ink"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 
@@ -230,17 +271,18 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-transparent px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:bg-raised"
+                className="btn-interactive inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-transparent px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:bg-raised"
               >
                 <GithubIcon className="h-3.5 w-3.5" />
                 <span>Repo</span>
+                <ExternalLink className="h-3 w-3 text-faint" />
               </a>
             )}
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-4 py-2 font-mono text-xs font-medium text-blue transition-colors hover:bg-raised"
+              className="btn-interactive inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-4 py-2 font-mono text-xs font-medium text-blue transition-colors hover:bg-raised"
             >
               <span>{project.liveLabel}</span>
               <ExternalLink className="h-3.5 w-3.5" />
