@@ -1,27 +1,22 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0b0f19;
-  --surface: #111827;
-  --surface-elevated: #0b0f19;
-  --foreground: #f9fafb;
-  --muted: #9ca3af;
-  --border-card: #243044;
-  --accent-primary: #2563eb;
-  --accent-blue: #3b82f6;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border-card: var(--border-card);
-  --color-accent-blue: var(--accent-blue);
-  --color-accent-emerald: var(--accent-emerald);
-  --color-accent-amber: var(--accent-amber);
+  --color-bg: #0b0f19;
+  --color-card: #121a2b;
+  --color-raised: #172033;
+  --color-line: #26324a;
+  --color-line-strong: #34415c;
+  --color-ink: #e8ecf4;
+  --color-mute: #a3adc2;
+  --color-faint: #8a94ab;
+  --color-blue: #60a5fa;
+  --color-btn: #2563eb;
+  --color-green: #34d399;
+  --color-amber: #fbbf24;
+  --color-red: #f87171;
+  --color-re: #a78bfa;
+  --color-df: #2dd4bf;
+  --color-hs: #fb923c;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
@@ -33,7 +28,7 @@ html {
 
 body {
   background-color: #0b0f19;
-  color: #f9fafb;
+  color: #e8ecf4;
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
@@ -41,16 +36,16 @@ body {
 /* Subtle developer grid background */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Sharp developer surface card */
+/* Sharp layered card surface with 1px top highlight */
 .surface-card {
-  background-color: #111827;
-  border: 1px solid #243044;
-  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+  background-color: #121a2b;
+  border: 1px solid #26324a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* Custom scrollbar */
@@ -62,9 +57,9 @@ body {
   background: #0b0f19;
 }
 ::-webkit-scrollbar-thumb {
-  background: #243044;
+  background: #26324a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #34415c;
 }

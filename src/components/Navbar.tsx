@@ -8,13 +8,13 @@ import { PROFILE } from "@/data/portfolio";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[#243044] bg-[#0B0F19]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F9FAFB]"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink"
         >
-          <span className="relative h-8 w-8 overflow-hidden rounded-lg border border-[#243044] bg-[#111827] transition-colors group-hover:border-[#3B82F6]">
+          <span className="relative h-8 w-8 overflow-hidden rounded-lg border border-line bg-card transition-colors group-hover:border-line-strong">
             <Image
               src={PROFILE.avatarUrl}
               alt={PROFILE.name}
@@ -27,37 +27,28 @@ export function Navbar() {
           <span className="font-mono text-sm">kiran.dev</span>
         </a>
 
-        <nav className="hidden items-center gap-7 text-sm text-[#9CA3AF] md:flex">
-          <a
-            href="#projects"
-            className="transition-colors hover:text-[#F9FAFB]"
-          >
+        <nav className="hidden items-center gap-7 text-sm text-mute md:flex">
+          <a href="#projects" className="transition-colors hover:text-ink">
             Projects
           </a>
-          <a
-            href="#stack"
-            className="transition-colors hover:text-[#F9FAFB]"
-          >
+          <a href="#stack" className="transition-colors hover:text-ink">
             Tech Stack
           </a>
-          <a
-            href="#contact"
-            className="transition-colors hover:text-[#F9FAFB]"
-          >
+          <a href="#contact" className="transition-colors hover:text-ink">
             Contact
           </a>
         </nav>
 
         <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-2 rounded-full border border-[#243044] bg-[#111827] px-3 py-1 text-xs font-medium text-[#10B981] sm:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981] animate-pulse" />
-            Bangalore · Available
+          <span className="hidden items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs font-medium text-green sm:inline-flex">
+            <span className="h-2 w-2 rounded-full bg-green" />
+            <span>Open to roles · BLR</span>
           </span>
           <a
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-600"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-btn px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Resume</span>
@@ -66,11 +57,11 @@ export function Navbar() {
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#243044] bg-[#111827] px-3 py-1.5 text-xs font-medium text-[#F9FAFB] transition-colors hover:border-[#3B82F6]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-transparent px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-card"
           >
             <GithubIcon className="h-3.5 w-3.5" />
             <span>GitHub</span>
-            <ArrowUpRight className="h-3 w-3 text-[#9CA3AF]" />
+            <ArrowUpRight className="h-3 w-3 text-faint" />
           </a>
         </div>
       </div>

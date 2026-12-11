@@ -19,11 +19,11 @@ export function RealEstateVisual() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="rounded-xl bg-[#0B0F19] p-6 sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+    <div className="rounded-xl bg-raised p-6 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
-          <span className="font-mono text-xs text-[#F9FAFB]">
+          <span className="h-2.5 w-2.5 rounded-full bg-green" />
+          <span className="font-mono text-xs text-ink">
             osmida-saas · tenant-console
           </span>
         </div>
@@ -31,9 +31,7 @@ export function RealEstateVisual() {
           type="button"
           onClick={() => setHandoff((v) => !v)}
           className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-            handoff
-              ? "bg-[#10B981]/15 text-[#10B981]"
-              : "bg-[#3B82F6]/15 text-[#3B82F6]"
+            handoff ? "bg-green/12 text-green" : "bg-re/12 text-re"
           }`}
         >
           <UserCheck className="h-3.5 w-3.5" />
@@ -41,16 +39,16 @@ export function RealEstateVisual() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-lg bg-[#111827] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+      <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="rounded-lg bg-card p-5">
+          <div className="flex items-center justify-between text-xs text-faint">
             <span>Concurrency Guard</span>
-            <Lock className="h-3.5 w-3.5 text-[#3B82F6]" />
+            <Lock className="h-3.5 w-3.5 text-re" />
           </div>
-          <p className="mt-2 font-mono text-sm font-semibold text-[#F9FAFB]">
+          <p className="mt-2.5 font-mono text-sm font-semibold text-ink">
             PG Conversation Lock (90s)
           </p>
-          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#0B0F19]">
+          <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-bg">
             <motion.div
               initial={{ width: "35%" }}
               animate={
@@ -59,39 +57,39 @@ export function RealEstateVisual() {
                   : { width: ["25%", "82%", "40%"] }
               }
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="h-full rounded-full bg-[#3B82F6]"
+              className="h-full rounded-full bg-re"
             />
           </div>
-          <p className="mt-2.5 font-mono text-xs text-[#9CA3AF]">
+          <p className="mt-3 font-mono text-xs text-faint">
             (Table: osmida_conversation_lock)
           </p>
         </div>
 
-        <div className="rounded-lg bg-[#111827] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+        <div className="rounded-lg bg-card p-5">
+          <div className="flex items-center justify-between text-xs text-faint">
             <span>Whisper STT Pipeline</span>
-            <Mic className="h-3.5 w-3.5 text-[#10B981]" />
+            <Mic className="h-3.5 w-3.5 text-green" />
           </div>
-          <p className="mt-2 text-sm text-[#F9FAFB]">
+          <p className="mt-2.5 text-sm text-ink">
             &ldquo;3BHK Indiranagar, budget 2.8Cr&rdquo;
           </p>
-          <p className="mt-3 font-mono text-xs text-[#3B82F6]">
+          <p className="mt-3.5 font-mono text-xs text-re">
             4s Buffer · hi-IN → EN
           </p>
-          <p className="mt-1 font-mono text-xs text-[#9CA3AF]">
+          <p className="mt-1 font-mono text-xs text-faint">
             (Table: osmida_message_buffer)
           </p>
         </div>
 
-        <div className="rounded-lg bg-[#111827] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+        <div className="rounded-lg bg-card p-5">
+          <div className="flex items-center justify-between text-xs text-faint">
             <span>AI Lead Coach + PGVector</span>
-            <Database className="h-3.5 w-3.5 text-[#3B82F6]" />
+            <Database className="h-3.5 w-3.5 text-re" />
           </div>
-          <p className="mt-2 font-mono text-sm text-[#F9FAFB]">
+          <p className="mt-2.5 font-mono text-sm text-ink">
             buyer_intent · closing_tips
           </p>
-          <p className="mt-3 font-mono text-xs text-[#10B981]">
+          <p className="mt-3.5 font-mono text-xs text-green">
             {handoff
               ? "AI paused · Escalation phone"
               : "Smart Playbook fallback ready"}
@@ -108,26 +106,26 @@ export function DeepfakeVisual() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="rounded-xl bg-[#0B0F19] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+    <div className="rounded-xl bg-raised p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
         <div className="flex items-center gap-2">
-          <Cpu className="h-4 w-4 text-[#10B981]" />
-          <span className="font-mono text-xs text-[#F9FAFB]">
+          <Cpu className="h-4 w-4 text-df" />
+          <span className="font-mono text-xs text-ink">
             RadialFrequencyExtractor · 2D FFT
           </span>
         </div>
-        <span className="rounded bg-[#10B981]/15 px-2.5 py-1 font-mono text-xs text-[#10B981]">
+        <span className="rounded bg-df/12 px-2.5 py-1 font-mono text-xs text-df">
           v2 Fusion: 90.31% acc
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* GradCAM Spatial Saliency */}
-        <div className="flex flex-col items-center justify-between rounded-lg bg-[#111827] p-4">
-          <span className="self-start text-xs font-medium text-[#9CA3AF]">
+        <div className="flex flex-col items-center justify-between rounded-lg bg-card p-4">
+          <span className="self-start text-xs font-medium text-faint">
             GradCAM Spatial Saliency
           </span>
-          <div className="relative my-4 flex h-24 w-24 items-center justify-center rounded-full bg-[#0B0F19]">
+          <div className="relative my-4 flex h-24 w-24 items-center justify-center rounded-full bg-raised">
             <motion.div
               animate={
                 prefersReducedMotion
@@ -135,27 +133,27 @@ export function DeepfakeVisual() {
                   : { scale: [1, 1.1, 1], opacity: [0.55, 0.85, 0.55] }
               }
               transition={{ duration: 2.8, repeat: Infinity }}
-              className="absolute h-16 w-16 rounded-full bg-gradient-to-tr from-[#3B82F6]/45 via-[#10B981]/50 to-rose-500/60 blur-md"
+              className="absolute h-16 w-16 rounded-full bg-gradient-to-tr from-blue/40 via-df/50 to-red/60 blur-md"
             />
             <div className="relative h-12 w-10 rounded-full bg-white/[0.06]" />
           </div>
           <div className="w-full space-y-1.5 text-xs">
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Backbones</span>
-              <span className="font-mono text-[#F9FAFB]">ResNet50 + CLIP</span>
+              <span className="text-faint">Backbones</span>
+              <span className="font-mono text-ink">ResNet50 + CLIP</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Keyframes</span>
-              <span className="font-mono text-[#10B981]">12 frames (~500 KB)</span>
+              <span className="text-faint">Keyframes</span>
+              <span className="font-mono text-df">12 frames (~500 KB)</span>
             </div>
           </div>
         </div>
 
         {/* 2D FFT Radial Spectrum */}
-        <div className="flex flex-col justify-between rounded-lg bg-[#111827] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+        <div className="flex flex-col justify-between rounded-lg bg-card p-4">
+          <div className="flex items-center justify-between text-xs text-faint">
             <span>2D FFT Radial Spectrum</span>
-            <Activity className="h-3.5 w-3.5 text-[#10B981]" />
+            <Activity className="h-3.5 w-3.5 text-df" />
           </div>
 
           <div className="my-4 flex h-24 items-end gap-1.5">
@@ -166,9 +164,7 @@ export function DeepfakeVisual() {
                 whileInView={{ height: `${height}%` }}
                 viewport={{ once: true }}
                 animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : { opacity: [0.8, 1, 0.8] }
+                  prefersReducedMotion ? undefined : { opacity: [0.8, 1, 0.8] }
                 }
                 transition={{
                   height: { duration: 0.6, delay: idx * 0.04, ease: "easeOut" },
@@ -179,7 +175,7 @@ export function DeepfakeVisual() {
                   },
                 }}
                 className={`flex-1 rounded-t-sm ${
-                  idx >= 5 && idx <= 7 ? "bg-[#10B981]" : "bg-[#10B981]/40"
+                  idx >= 5 && idx <= 7 ? "bg-df" : "bg-df/40"
                 }`}
               />
             ))}
@@ -187,12 +183,12 @@ export function DeepfakeVisual() {
 
           <div className="w-full space-y-1.5 text-xs">
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Scalar fusion</span>
-              <span className="font-mono text-[#10B981]">+8.7% F1 gain</span>
+              <span className="text-faint">Scalar fusion</span>
+              <span className="font-mono text-df">+8.7% F1 gain</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">CPU batching</span>
-              <span className="font-mono text-[#F9FAFB]">3–5× speedup</span>
+              <span className="text-faint">CPU batching</span>
+              <span className="font-mono text-ink">3–5× speedup</span>
             </div>
           </div>
         </div>
@@ -203,22 +199,22 @@ export function DeepfakeVisual() {
 
 export function HomeServicesVisual() {
   return (
-    <div className="rounded-xl bg-[#0B0F19] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+    <div className="rounded-xl bg-raised p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-[#F59E0B]" />
-          <span className="font-mono text-xs text-[#F9FAFB]">
+          <ShieldCheck className="h-4 w-4 text-hs" />
+          <span className="font-mono text-xs text-ink">
             3-Portal Split · Admin + Customer
           </span>
         </div>
-        <span className="rounded bg-[#F59E0B]/15 px-2.5 py-1 font-mono text-xs text-[#F59E0B]">
+        <span className="rounded bg-hs/12 px-2.5 py-1 font-mono text-xs text-hs">
           scrypt + HttpOnly
         </span>
       </div>
 
       {/* Admin Dispatch Table */}
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+      <div className="mt-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-faint">
           Admin Dispatch Board · Nellore Hubs
         </p>
         <div className="mt-2.5 space-y-2">
@@ -229,18 +225,18 @@ export function HomeServicesVisual() {
           ].map((partner) => (
             <div
               key={partner.name}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#111827] px-3.5 py-2.5 text-sm"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-card px-3.5 py-2.5 text-sm"
             >
               <div>
-                <p className="font-medium text-[#F9FAFB]">{partner.name}</p>
-                <p className="flex items-center gap-1 text-xs text-[#9CA3AF]">
-                  <MapPin className="h-3 w-3 text-[#F59E0B]" />
+                <p className="font-medium text-ink">{partner.name}</p>
+                <p className="flex items-center gap-1 text-xs text-faint">
+                  <MapPin className="h-3 w-3 text-hs" />
                   {partner.zone}
                 </p>
               </div>
               <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="text-[#9CA3AF]">{partner.status}</span>
-                <span className="rounded bg-[#F59E0B]/15 px-2 py-0.5 text-[#F59E0B]">
+                <span className="text-mute">{partner.status}</span>
+                <span className="rounded bg-hs/12 px-2 py-0.5 text-hs">
                   rank {partner.rank}
                 </span>
               </div>
@@ -250,19 +246,19 @@ export function HomeServicesVisual() {
       </div>
 
       {/* Customer Booking + Razorpay + MSG91 */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#111827] px-3.5 py-3 text-xs">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-card px-3.5 py-3 text-xs">
         <div>
-          <p className="font-medium text-[#F9FAFB]">
+          <p className="font-medium text-ink">
             Customer Flow: Kitchen &amp; Bath · ₹199/hr
           </p>
-          <p className="mt-0.5 text-[#9CA3AF]">
+          <p className="mt-0.5 text-faint">
             MSG91 + WhatsApp OTP · Start OTP redacted in API
           </p>
         </div>
-        <div className="flex items-center gap-2 rounded-md bg-[#F59E0B]/15 px-3 py-1.5 font-mono text-xs">
-          <CreditCard className="h-3.5 w-3.5 text-[#F59E0B]" />
-          <span className="text-[#F9FAFB]">Razorpay</span>
-          <span className="text-[#F59E0B]">₹398</span>
+        <div className="flex items-center gap-2 rounded-md bg-hs/12 px-3 py-1.5 font-mono text-xs">
+          <CreditCard className="h-3.5 w-3.5 text-hs" />
+          <span className="text-ink">Razorpay</span>
+          <span className="text-hs">₹398</span>
         </div>
       </div>
     </div>

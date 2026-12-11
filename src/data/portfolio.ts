@@ -1,3 +1,5 @@
+export type ProjectAccentKey = "re" | "df" | "hs";
+
 export interface ProjectMetric {
   label: string;
   value: string;
@@ -13,7 +15,7 @@ export interface ProjectItem {
   liveUrl: string;
   liveLabel: string;
   repoUrl?: string;
-  accentColor: "blue" | "emerald" | "amber";
+  accentKey: ProjectAccentKey;
   metrics: ProjectMetric[];
   inlineFlow: string[];
   deepDive: string[];
@@ -22,11 +24,18 @@ export interface ProjectItem {
   architectureCaption: string;
 }
 
+export const PROJECT_DOT_CLASS: Record<ProjectAccentKey, string> = {
+  re: "bg-re",
+  df: "bg-df",
+  hs: "bg-hs",
+};
+
 export const PROFILE = {
   name: "Kiran Kumar Kotapuri",
   shortName: "K. Kiran Kumar",
   role: "AI Systems & Full-Stack SaaS Engineer",
   location: "Bangalore, India",
+  availability: "Available immediately · Full-time AI / Full-Stack roles (Bengaluru / Remote)",
   education: "B.Tech CSE (AI & ML) · SRM University-AP (2022–2026)",
   email: "kirankumarkotapuri100@gmail.com",
   github: "https://github.com/kirankotapuri",
@@ -53,7 +62,7 @@ export const PROJECTS: ProjectItem[] = [
     hook: "A multi-tenant WhatsApp AI SaaS with PostgreSQL RLS isolation, n8n LangChain + pgvector RAG, and an AI Lead Coach with deterministic playbook fallback.",
     liveUrl: "https://realestate.osmida.com",
     liveLabel: "realestate.osmida.com",
-    accentColor: "blue",
+    accentKey: "re",
     metrics: [
       {
         label: "Debounce buffer",
@@ -112,7 +121,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl:
       "https://deepfake-detection-project-6bg2u3au8-kirankotapuris-projects.vercel.app",
     liveLabel: "Live ML System",
-    accentColor: "emerald",
+    accentKey: "df",
     metrics: [
       { label: "Val acc (v2 3-branch)", value: "90.31%" },
       { label: "Scalar fusion F1 gain", value: "+8.7% F1" },
@@ -160,7 +169,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://home.osmida.com",
     liveLabel: "home.osmida.com",
     repoUrl: "https://github.com/kirankotapuri/osmida_home_services",
-    accentColor: "amber",
+    accentKey: "hs",
     metrics: [
       { label: "Architecture", value: "3 Portals · 30 APIs" },
       { label: "Partner Auth", value: "scrypt + HttpOnly" },
@@ -205,6 +214,7 @@ export interface TechStackItem {
   name: string;
   projectTag: string;
   projectId: string;
+  accentKey: ProjectAccentKey;
 }
 
 export interface TechCategory {
@@ -216,37 +226,37 @@ export const TECH_STACK: TechCategory[] = [
   {
     title: "AI & ML",
     items: [
-      { name: "n8n (LangChain + PGVector)", projectTag: "Osmida AI", projectId: "real-estate-ai" },
-      { name: "OpenAI & Anthropic", projectTag: "Osmida / Home", projectId: "real-estate-ai" },
-      { name: "PyTorch + 2D FFT", projectTag: "Deepfake AI", projectId: "deepfake-forensic" },
-      { name: "CLIP, ResNet50 & GradCAM", projectTag: "Deepfake AI", projectId: "deepfake-forensic" },
+      { name: "n8n (LangChain + PGVector)", projectTag: "Osmida AI", projectId: "real-estate-ai", accentKey: "re" },
+      { name: "OpenAI & Anthropic", projectTag: "Osmida / Home", projectId: "real-estate-ai", accentKey: "re" },
+      { name: "PyTorch + 2D FFT", projectTag: "Deepfake AI", projectId: "deepfake-forensic", accentKey: "df" },
+      { name: "CLIP, ResNet50 & GradCAM", projectTag: "Deepfake AI", projectId: "deepfake-forensic", accentKey: "df" },
     ],
   },
   {
     title: "Frontend",
     items: [
-      { name: "Next.js 16 App Router", projectTag: "All 3 Systems", projectId: "real-estate-ai" },
-      { name: "React 19 & TypeScript", projectTag: "All 3 Systems", projectId: "home-services" },
-      { name: "Tailwind CSS 4 & PWA", projectTag: "Home Services", projectId: "home-services" },
-      { name: "Recharts & Framer Motion", projectTag: "Osmida AI", projectId: "real-estate-ai" },
+      { name: "Next.js 16 App Router", projectTag: "All 3 Systems", projectId: "real-estate-ai", accentKey: "re" },
+      { name: "React 19 & TypeScript", projectTag: "All 3 Systems", projectId: "home-services", accentKey: "hs" },
+      { name: "Tailwind CSS 4 & PWA", projectTag: "Home Services", projectId: "home-services", accentKey: "hs" },
+      { name: "Recharts & Framer Motion", projectTag: "Osmida AI", projectId: "real-estate-ai", accentKey: "re" },
     ],
   },
   {
     title: "Backend & Data",
     items: [
-      { name: "Supabase (RLS + SSR)", projectTag: "Osmida AI", projectId: "real-estate-ai" },
-      { name: "Python & FastAPI", projectTag: "Deepfake AI", projectId: "deepfake-forensic" },
-      { name: "n8n Workflows", projectTag: "Osmida AI", projectId: "real-estate-ai" },
-      { name: "Razorpay, MSG91 & WA", projectTag: "Home Services", projectId: "home-services" },
+      { name: "Supabase (RLS + SSR)", projectTag: "Osmida AI", projectId: "real-estate-ai", accentKey: "re" },
+      { name: "Python & FastAPI", projectTag: "Deepfake AI", projectId: "deepfake-forensic", accentKey: "df" },
+      { name: "n8n Workflows", projectTag: "Osmida AI", projectId: "real-estate-ai", accentKey: "re" },
+      { name: "Razorpay, MSG91 & WA", projectTag: "Home Services", projectId: "home-services", accentKey: "hs" },
     ],
   },
   {
     title: "DevOps & Edge",
     items: [
-      { name: "Vercel + GitHub Actions", projectTag: "Deepfake AI", projectId: "deepfake-forensic" },
-      { name: "Docker & PM2 / Nginx", projectTag: "Deepfake / Osmida", projectId: "real-estate-ai" },
-      { name: "Cloudflare Tunnel", projectTag: "Deepfake AI", projectId: "deepfake-forensic" },
-      { name: "Hugging Face Hub", projectTag: "Deepfake AI", projectId: "deepfake-forensic" },
+      { name: "Vercel + GitHub Actions", projectTag: "Deepfake AI", projectId: "deepfake-forensic", accentKey: "df" },
+      { name: "Docker & PM2 / Nginx", projectTag: "Osmida / Deepfake", projectId: "real-estate-ai", accentKey: "re" },
+      { name: "Cloudflare Tunnel", projectTag: "Deepfake AI", projectId: "deepfake-forensic", accentKey: "df" },
+      { name: "Hugging Face Hub", projectTag: "Deepfake AI", projectId: "deepfake-forensic", accentKey: "df" },
     ],
   },
 ];
