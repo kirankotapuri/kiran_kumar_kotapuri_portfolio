@@ -19,10 +19,10 @@ export function RealEstateVisual() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="rounded-xl bg-[#0B0F19]/80 p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3.5">
+    <div className="rounded-xl bg-[#0B0F19] p-6 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
           <span className="font-mono text-xs text-[#F9FAFB]">
             osmida-saas · tenant-console
           </span>
@@ -30,10 +30,10 @@ export function RealEstateVisual() {
         <button
           type="button"
           onClick={() => setHandoff((v) => !v)}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
             handoff
-              ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-              : "border-blue-500/30 bg-blue-500/10 text-blue-300"
+              ? "bg-[#10B981]/15 text-[#10B981]"
+              : "bg-[#3B82F6]/15 text-[#3B82F6]"
           }`}
         >
           <UserCheck className="h-3.5 w-3.5" />
@@ -41,16 +41,16 @@ export function RealEstateVisual() {
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-6 divide-y divide-white/[0.06] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="pt-1 sm:pr-4">
-          <div className="flex items-center justify-between text-xs text-slate-300">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="rounded-lg bg-[#111827] p-4">
+          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
             <span>Concurrency Guard</span>
-            <Lock className="h-3.5 w-3.5 text-blue-400" />
+            <Lock className="h-3.5 w-3.5 text-[#3B82F6]" />
           </div>
           <p className="mt-2 font-mono text-sm font-semibold text-[#F9FAFB]">
             Postgres Row-Level Lock (90s)
           </p>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#0B0F19]">
             <motion.div
               initial={{ width: "35%" }}
               animate={
@@ -59,37 +59,42 @@ export function RealEstateVisual() {
                   : { width: ["25%", "82%", "40%"] }
               }
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="h-full rounded-full bg-blue-500"
+              className="h-full rounded-full bg-[#3B82F6]"
             />
           </div>
-          <p className="mt-2 text-xs text-emerald-400">
-            4.0s debounce · 0 race conditions
+          <p className="mt-2.5 font-mono text-xs text-[#9CA3AF]">
+            (osmida_conversation_lock)
           </p>
         </div>
 
-        <div className="pt-4 sm:px-4 sm:pt-1">
-          <div className="flex items-center justify-between text-xs text-slate-300">
+        <div className="rounded-lg bg-[#111827] p-4">
+          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
             <span>Whisper STT Pipeline</span>
-            <Mic className="h-3.5 w-3.5 text-emerald-400" />
+            <Mic className="h-3.5 w-3.5 text-[#10B981]" />
           </div>
           <p className="mt-2 text-sm text-[#F9FAFB]">
             &ldquo;3BHK Indiranagar, budget 2.8Cr&rdquo;
           </p>
-          <p className="mt-2 font-mono text-xs text-blue-400">
+          <p className="mt-3 font-mono text-xs text-[#3B82F6]">
             hi-IN → Dynamic Prompt (EN)
+          </p>
+          <p className="mt-1 font-mono text-xs text-[#9CA3AF]">
+            (osmida_message_buffer)
           </p>
         </div>
 
-        <div className="pt-4 sm:pl-4 sm:pt-1">
-          <div className="flex items-center justify-between text-xs text-slate-300">
+        <div className="rounded-lg bg-[#111827] p-4">
+          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
             <span>AI Lead Coach + PGVector</span>
-            <Database className="h-3.5 w-3.5 text-blue-400" />
+            <Database className="h-3.5 w-3.5 text-[#3B82F6]" />
           </div>
-          <p className="mt-2 text-sm text-[#F9FAFB]">
+          <p className="mt-2 font-mono text-sm text-[#F9FAFB]">
             buyer_intent · closing_tips
           </p>
-          <p className="mt-2 font-mono text-xs text-emerald-400">
-            {handoff ? "AI paused · Escalation phone" : "Smart Playbook fallback ready"}
+          <p className="mt-3 font-mono text-xs text-[#10B981]">
+            {handoff
+              ? "AI paused · Escalation phone"
+              : "Smart Playbook fallback ready"}
           </p>
         </div>
       </div>
@@ -103,26 +108,26 @@ export function DeepfakeVisual() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="rounded-xl bg-[#0B0F19]/80 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3.5">
+    <div className="rounded-xl bg-[#0B0F19] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
         <div className="flex items-center gap-2">
-          <Cpu className="h-4 w-4 text-emerald-400" />
+          <Cpu className="h-4 w-4 text-[#10B981]" />
           <span className="font-mono text-xs text-[#F9FAFB]">
             RadialFrequencyExtractor · 2D FFT
           </span>
         </div>
-        <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-400">
+        <span className="rounded bg-[#10B981]/15 px-2.5 py-1 font-mono text-xs text-[#10B981]">
           v2 Fusion: 90.31% acc
         </span>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-5 divide-y divide-white/[0.06] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* GradCAM Spatial Saliency */}
-        <div className="flex flex-col items-center justify-between sm:pr-4">
-          <span className="self-start text-xs font-medium text-slate-300">
+        <div className="flex flex-col items-center justify-between rounded-lg bg-[#111827] p-4">
+          <span className="self-start text-xs font-medium text-[#9CA3AF]">
             GradCAM Spatial Saliency
           </span>
-          <div className="relative my-4 flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-[#111827]">
+          <div className="relative my-4 flex h-24 w-24 items-center justify-center rounded-full bg-[#0B0F19]">
             <motion.div
               animate={
                 prefersReducedMotion
@@ -130,30 +135,30 @@ export function DeepfakeVisual() {
                   : { scale: [1, 1.1, 1], opacity: [0.55, 0.85, 0.55] }
               }
               transition={{ duration: 2.8, repeat: Infinity }}
-              className="absolute h-20 w-20 rounded-full bg-gradient-to-tr from-blue-500/45 via-emerald-400/50 to-rose-500/60 blur-md"
+              className="absolute h-16 w-16 rounded-full bg-gradient-to-tr from-[#3B82F6]/45 via-[#10B981]/50 to-rose-500/60 blur-md"
             />
-            <div className="relative h-14 w-12 rounded-full border border-white/25 bg-white/[0.04]" />
+            <div className="relative h-12 w-10 rounded-full bg-white/[0.06]" />
           </div>
-          <div className="w-full space-y-1 border-t border-white/[0.06] pt-2.5 text-xs">
+          <div className="w-full space-y-1.5 text-xs">
             <div className="flex justify-between">
-              <span className="text-slate-300">Backbones</span>
-              <span className="font-mono text-blue-400">ResNet50 + CLIP</span>
+              <span className="text-[#9CA3AF]">Backbones</span>
+              <span className="font-mono text-[#F9FAFB]">ResNet50 + CLIP</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-300">Keyframes</span>
-              <span className="font-mono text-emerald-400">12 frames (~500 KB)</span>
+              <span className="text-[#9CA3AF]">Keyframes</span>
+              <span className="font-mono text-[#10B981]">12 frames (~500 KB)</span>
             </div>
           </div>
         </div>
 
         {/* 2D FFT Radial Spectrum */}
-        <div className="flex flex-col justify-between pt-4 sm:pl-4 sm:pt-0">
-          <div className="flex items-center justify-between text-xs text-slate-300">
+        <div className="flex flex-col justify-between rounded-lg bg-[#111827] p-4">
+          <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
             <span>2D FFT Radial Spectrum</span>
-            <Activity className="h-3.5 w-3.5 text-emerald-400" />
+            <Activity className="h-3.5 w-3.5 text-[#10B981]" />
           </div>
 
-          <div className="my-4 flex h-28 items-end gap-1.5">
+          <div className="my-4 flex h-24 items-end gap-1.5">
             {FFT_BARS.map((height, idx) => (
               <motion.div
                 key={idx}
@@ -174,20 +179,20 @@ export function DeepfakeVisual() {
                   },
                 }}
                 className={`flex-1 rounded-t-sm ${
-                  idx >= 5 && idx <= 7 ? "bg-emerald-400" : "bg-blue-500/75"
+                  idx >= 5 && idx <= 7 ? "bg-[#10B981]" : "bg-[#10B981]/40"
                 }`}
               />
             ))}
           </div>
 
-          <div className="w-full space-y-1 border-t border-white/[0.06] pt-2.5 text-xs">
+          <div className="w-full space-y-1.5 text-xs">
             <div className="flex justify-between">
-              <span className="text-slate-300">Scalar fusion</span>
-              <span className="font-mono text-emerald-400">+8.7% F1 gain</span>
+              <span className="text-[#9CA3AF]">Scalar fusion</span>
+              <span className="font-mono text-[#10B981]">+8.7% F1 gain</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-300">CPU batching</span>
-              <span className="font-mono text-blue-400">3–5× speedup</span>
+              <span className="text-[#9CA3AF]">CPU batching</span>
+              <span className="font-mono text-[#F9FAFB]">3–5× speedup</span>
             </div>
           </div>
         </div>
@@ -198,25 +203,25 @@ export function DeepfakeVisual() {
 
 export function HomeServicesVisual() {
   return (
-    <div className="rounded-xl bg-[#0B0F19]/80 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3.5">
+    <div className="rounded-xl bg-[#0B0F19] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-blue-400" />
+          <ShieldCheck className="h-4 w-4 text-[#F59E0B]" />
           <span className="font-mono text-xs text-[#F9FAFB]">
             3-Portal Split · Admin + Customer
           </span>
         </div>
-        <span className="rounded border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 font-mono text-xs text-blue-300">
+        <span className="rounded bg-[#F59E0B]/15 px-2.5 py-1 font-mono text-xs text-[#F59E0B]">
           scrypt + HttpOnly
         </span>
       </div>
 
       {/* Admin Dispatch Table */}
-      <div className="mt-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-blue-400">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
           Admin Dispatch Board · Nellore Hubs
         </p>
-        <div className="mt-2.5 divide-y divide-white/[0.05]">
+        <div className="mt-2.5 space-y-2">
           {[
             { name: "R. Kumar", zone: "Magunta Layout Hub", rank: "0.96", status: "Assigned" },
             { name: "S. Nair", zone: "Vedayapalem Hub", rank: "0.91", status: "Available" },
@@ -224,18 +229,18 @@ export function HomeServicesVisual() {
           ].map((partner) => (
             <div
               key={partner.name}
-              className="flex items-center justify-between py-2.5 text-sm"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#111827] px-3.5 py-2.5 text-sm"
             >
               <div>
                 <p className="font-medium text-[#F9FAFB]">{partner.name}</p>
-                <p className="flex items-center gap-1 text-xs text-slate-300">
-                  <MapPin className="h-3 w-3 text-slate-400" />
+                <p className="flex items-center gap-1 text-xs text-[#9CA3AF]">
+                  <MapPin className="h-3 w-3 text-[#F59E0B]" />
                   {partner.zone}
                 </p>
               </div>
               <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="text-slate-300">{partner.status}</span>
-                <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-400">
+                <span className="text-[#9CA3AF]">{partner.status}</span>
+                <span className="rounded bg-[#F59E0B]/15 px-2 py-0.5 text-[#F59E0B]">
                   rank {partner.rank}
                 </span>
               </div>
@@ -245,19 +250,19 @@ export function HomeServicesVisual() {
       </div>
 
       {/* Customer Booking + Razorpay + MSG91 */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4 text-xs">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#111827] px-3.5 py-3 text-xs">
         <div>
           <p className="font-medium text-[#F9FAFB]">
             Customer Flow: Kitchen &amp; Bath · ₹199/hr
           </p>
-          <p className="mt-0.5 text-slate-300">
+          <p className="mt-0.5 text-[#9CA3AF]">
             MSG91 + WhatsApp OTP · Start OTP redacted in API
           </p>
         </div>
-        <div className="flex items-center gap-2 rounded-md border border-blue-500/25 bg-blue-500/10 px-3 py-1.5 font-mono text-xs">
-          <CreditCard className="h-3.5 w-3.5 text-blue-300" />
-          <span className="text-blue-200">Razorpay</span>
-          <span className="text-emerald-400">₹398</span>
+        <div className="flex items-center gap-2 rounded-md bg-[#F59E0B]/15 px-3 py-1.5 font-mono text-xs">
+          <CreditCard className="h-3.5 w-3.5 text-[#F59E0B]" />
+          <span className="text-[#F9FAFB]">Razorpay</span>
+          <span className="text-[#F59E0B]">₹398</span>
         </div>
       </div>
     </div>

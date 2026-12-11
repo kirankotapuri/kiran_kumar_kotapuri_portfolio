@@ -8,13 +8,13 @@ import { PROFILE } from "@/data/portfolio";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0B0F19]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#243044] bg-[#0B0F19]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#"
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F9FAFB]"
         >
-          <span className="relative h-8 w-8 overflow-hidden rounded-lg border border-blue-500/40 bg-[#111827] transition-all group-hover:border-blue-400">
+          <span className="relative h-8 w-8 overflow-hidden rounded-lg border border-[#243044] bg-[#111827] transition-colors group-hover:border-[#3B82F6]">
             <Image
               src={PROFILE.avatarUrl}
               alt={PROFILE.name}
@@ -49,15 +49,15 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400 sm:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="hidden items-center gap-2 rounded-full border border-[#243044] bg-[#111827] px-3 py-1 text-xs font-medium text-[#10B981] sm:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981] animate-pulse" />
             Bangalore · Available
           </span>
           <a
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300 transition-all hover:border-blue-400/60 hover:bg-blue-500/20"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-600"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Resume</span>
@@ -66,7 +66,7 @@ export function Navbar() {
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#F9FAFB] transition-all hover:border-blue-500/40 hover:bg-blue-500/10"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#243044] bg-[#111827] px-3 py-1.5 text-xs font-medium text-[#F9FAFB] transition-colors hover:border-[#3B82F6]"
           >
             <GithubIcon className="h-3.5 w-3.5" />
             <span>GitHub</span>

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kiran Kumar Kotapuri | AI Systems & Full-Stack SaaS Engineer",
     description:
-      "Production AI systems, multi-tenant SaaS platforms, and 2D FFT deepfake forensics.",
+      "Live AI systems, multi-tenant SaaS platforms, and 2D FFT deepfake forensics.",
     url: "https://kirankotapuri.vercel.app",
     siteName: "Kiran Kumar Kotapuri — Portfolio",
     images: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kiran Kumar Kotapuri | AI Systems & Full-Stack SaaS Engineer",
     description:
-      "Production AI systems, multi-tenant SaaS platforms, and 2D FFT deepfake forensics.",
+      "Live AI systems, multi-tenant SaaS platforms, and 2D FFT deepfake forensics.",
     images: ["/kiran-profile.jpg"],
   },
 };

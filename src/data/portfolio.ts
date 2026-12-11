@@ -1,6 +1,7 @@
 export interface ProjectMetric {
   label: string;
   value: string;
+  subtext?: string;
 }
 
 export interface ProjectItem {
@@ -12,7 +13,7 @@ export interface ProjectItem {
   liveUrl: string;
   liveLabel: string;
   repoUrl?: string;
-  accentColor: "blue" | "emerald";
+  accentColor: "blue" | "emerald" | "amber";
   metrics: ProjectMetric[];
   inlineFlow: string[];
   deepDive: string[];
@@ -33,13 +34,13 @@ export const PROFILE = {
   website: "https://kirankotapuri.vercel.app",
   avatarUrl: "/kiran-profile.jpg",
   resumeUrl: "/resume.pdf",
-  demoVideoUrl: "", // Paste your 2-min Loom / YouTube embed or share URL once recorded
+  demoVideoUrl: "", // Paste your 2-min Loom / YouTube share URL once recorded
 };
 
 export const HERO_FACTS = [
-  { value: "3", label: "Production systems" },
-  { value: "90s Lock", label: "Zero duplicate replies" },
-  { value: "$0/mo", label: "ML inference hosting" },
+  { value: "3", label: "Live Systems" },
+  { value: "90s Lock", label: "Zero duplicate replies", subtext: "(osmida_conversation_lock)" },
+  { value: "Free-tier", label: "ML inference hosting" },
   { value: "SRM-AP '26", label: "B.Tech CSE (AI & ML)" },
 ];
 
@@ -49,14 +50,25 @@ export const PROJECTS: ProjectItem[] = [
     number: "01",
     badge: "B2B SaaS · Flagship",
     title: "Osmida Real Estate AI (B2B SaaS)",
-    hook: "A multi-tenant WhatsApp AI SaaS with PostgreSQL RLS isolation, LangChain + pgvector RAG, and an AI Lead Coach with deterministic playbook fallback.",
+    hook: "A multi-tenant WhatsApp AI SaaS with PostgreSQL RLS isolation, n8n LangChain + pgvector RAG, and an AI Lead Coach with deterministic playbook fallback.",
     liveUrl: "https://realestate.osmida.com",
     liveLabel: "realestate.osmida.com",
     accentColor: "blue",
     metrics: [
-      { label: "Debounce + PG Lock", value: "4s / 90s" },
-      { label: "Tenant isolation", value: "Supabase RLS" },
-      { label: "Lead Coach fallback", value: "Smart Playbook" },
+      {
+        label: "Debounce buffer",
+        value: "4.0s",
+        subtext: "(osmida_message_buffer)",
+      },
+      {
+        label: "Postgres lock",
+        value: "90s Lock",
+        subtext: "(osmida_conversation_lock)",
+      },
+      {
+        label: "Tenant isolation",
+        value: "Supabase RLS",
+      },
     ],
     inlineFlow: [
       "WhatsApp Webhook",
@@ -67,7 +79,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     deepDive: [
       "Enforced multi-tenant isolation across osmida_clients, re_buyer_leads, and re_site_visits via PostgreSQL RLS policies and @supabase/ssr RBAC middleware.",
-      "Orchestrated WhatsApp Cloud API webhooks through n8n's LangChain agent nodes backed by PGVector RAG, Postgres Chat Memory, and a 4s buffer / 90s lock.",
+      "Orchestrated WhatsApp Cloud API webhooks through n8n's LangChain agent nodes backed by PGVector RAG, Postgres Chat Memory, and a 4s buffer (osmida_message_buffer) / 90s lock (osmida_conversation_lock).",
       "Built an AI Lead Coach API (/api/ai/lead-coach) returning buyer_intent, key_gap, and closing_tips with a deterministic Smart Playbook fallback, plus Recharts analytics and visit-reminder crons.",
     ],
     techStack: [
@@ -116,7 +128,7 @@ export const PROJECTS: ProjectItem[] = [
     deepDive: [
       "Built browser-side HTML5 keyframe extraction (up to 12 frames from 250 MB videos, ~500 KB payload) feeding a batched [N, 3, 224, 224] FastAPI + PyTorch pipeline (3–5× faster CPU inference).",
       "Solved the Diffusion Gap (where GAN-trained CLIP collapsed to 0.1579 AUC) via RadialFrequencyExtractor (32-bin azimuthal 2D FFT) and DiffusionAwareFusionClassifier, reaching 90.31% val accuracy (+8.7% F1 scalar fusion gain).",
-      "Served selective ResNet50 GradCAM (layer4[-1]) and 128×128 inferno 2D FFT spectra via Hugging Face Hub caching, Docker, and Cloudflare Tunnel at $0/mo.",
+      "Served selective ResNet50 GradCAM (layer4[-1]) and 128×128 inferno 2D FFT spectra via Hugging Face Hub caching, Docker, and Cloudflare Tunnel with free-tier ML hosting.",
     ],
     techStack: [
       "PyTorch",
@@ -130,7 +142,7 @@ export const PROJECTS: ProjectItem[] = [
     architectureCaption:
       "Browser keyframe extraction into batched FastAPI inference (ResNet50 + CLIP + 32-bin 2D FFT) with selective GradCAM.",
     mermaidDiagram: `flowchart LR
-  UI["Next.js 16 UI (12 Keyframes)"] -->|~500 KB JPEG Batch| CF["Cloudflare Tunnel ($0)"]
+  UI["Next.js 16 UI (12 Keyframes)"] -->|~500 KB JPEG Batch| CF["Cloudflare Tunnel (Free-tier)"]
   CF --> API["FastAPI POST /analyze"]
   API -->|Haar Crop + Batch| BACK["ResNet50 + CLIP ViT-B/32"]
   API -->|Azimuthal Power| FFT["RadialFrequencyExtractor (2D FFT)"]
@@ -148,7 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://home.osmida.com",
     liveLabel: "home.osmida.com",
     repoUrl: "https://github.com/kirankotapuri/osmida_home_services",
-    accentColor: "blue",
+    accentColor: "amber",
     metrics: [
       { label: "Architecture", value: "3 Portals · 30 APIs" },
       { label: "Partner Auth", value: "scrypt + HttpOnly" },
@@ -164,7 +176,7 @@ export const PROJECTS: ProjectItem[] = [
     deepDive: [
       "Architected 3 Next.js 16 portals (Customer, Partner PWA, Admin Ops) across 30 API routes with deterministic locality-to-hub partner matching (lib/partnerMatching.ts).",
       "Hardened Partner auth with scrypt PIN hashing, timing-safe comparison, signed 12h HttpOnly SameSite=Strict cookies, DB-backed lockouts, and OTP redaction.",
-      "Integrated Razorpay orders/links/Route, MSG91 SMS, WhatsApp Cloud API, Resend, FCM Web Push, and Anthropic AI ops tools (intent parsing, complaint triage) with deterministic fallbacks.",
+      "Integrated Razorpay orders, payment links, and signature verification, MSG91 SMS, WhatsApp Cloud API, Resend, FCM Web Push, and Anthropic AI ops tools (intent parsing, complaint triage) with deterministic fallbacks.",
     ],
     techStack: [
       "Next.js 16",
@@ -183,7 +195,7 @@ export const PROJECTS: ProjectItem[] = [
   ADMIN["Admin Ops (/admin)"] -->|Overrides + Settings| API
   API --> MATCH["Deterministic Locality-to-Hub Match"]
   MATCH --> DB["Supabase PostgreSQL"]
-  API -->|Payments| RZP["Razorpay + Route"]
+  API -->|Payments| RZP["Razorpay Orders + Verify"]
   API -->|Alerts| COMMS["MSG91 / WhatsApp / Resend / FCM"]
   API -->|Triage| AI["Anthropic + Rule Fallback"]`,
   },

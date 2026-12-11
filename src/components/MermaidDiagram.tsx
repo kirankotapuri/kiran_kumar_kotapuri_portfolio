@@ -81,7 +81,7 @@ export function MermaidDiagram({ chart, caption }: MermaidDiagramProps) {
             system-architecture.mmd
           </span>
         </div>
-        <span className="rounded border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] text-blue-400">
+        <span className="rounded border border-[#243044] bg-[#111827] px-2.5 py-0.5 font-mono text-xs text-[#3B82F6]">
           Mermaid.js
         </span>
       </div>
