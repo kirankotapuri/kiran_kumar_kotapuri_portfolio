@@ -5,6 +5,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { StickyProjectIndex } from "@/components/StickyProjectIndex";
 import { TechStackSection } from "@/components/TechStackSection";
 import { ContactSection } from "@/components/ContactSection";
+import { BackToTop } from "@/components/BackToTop";
 import { PROJECTS, PROFILE } from "@/data/portfolio";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
     <div className="bg-grid-pattern min-h-screen flex flex-col bg-bg">
       <Navbar />
       <StickyProjectIndex />
+      <BackToTop />
 
       <main className="flex-1">
         <HeroSection />

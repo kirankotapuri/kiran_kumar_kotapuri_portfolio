@@ -211,7 +211,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </div>
             <h3
               className={`mt-3 font-bold tracking-tight text-ink ${
-                isFlagship ? "text-2xl sm:text-4xl" : "text-2xl sm:text-3xl"
+                isFlagship ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"
               }`}
             >
               {project.title}

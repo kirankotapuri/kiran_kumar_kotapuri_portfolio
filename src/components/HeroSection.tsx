@@ -38,7 +38,7 @@ export function HeroSection() {
   }, [prefersReducedMotion]);
 
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden pt-12 pb-16 lg:pt-16 lg:pb-24">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -58,7 +58,7 @@ export function HeroSection() {
           </p>
 
           {/* Clear 3-tier button hierarchy */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-lg bg-btn px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
@@ -88,7 +88,7 @@ export function HeroSection() {
           </div>
 
           {/* Row of verifiable facts */}
-          <div className="mx-auto mt-10 grid max-w-xl grid-cols-1 gap-5 border-t border-line pt-6 sm:grid-cols-3">
+          <div className="mx-auto mt-8 grid max-w-xl grid-cols-1 gap-5 border-t border-line pt-5 sm:grid-cols-3">
             {HERO_FACTS.map((fact) => (
               <div key={fact.label} className="text-center">
                 <p className="font-mono text-lg font-semibold text-ink sm:text-xl">
