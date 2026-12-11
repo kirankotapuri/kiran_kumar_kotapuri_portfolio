@@ -21,7 +21,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="border-t border-line py-16 lg:py-20">
+    <section id="contact" className="border-t border-line py-16 lg:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}

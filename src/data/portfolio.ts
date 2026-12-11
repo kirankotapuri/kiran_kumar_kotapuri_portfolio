@@ -4,6 +4,7 @@ export interface ProjectMetric {
   label: string;
   value: string;
   subtext?: string;
+  codeUrl?: string;
 }
 
 export interface ProjectItem {
@@ -11,6 +12,7 @@ export interface ProjectItem {
   number: string;
   badge: string;
   title: string;
+  roleLine: string;
   hook: string;
   liveUrl: string;
   liveLabel: string;
@@ -35,7 +37,8 @@ export const PROFILE = {
   shortName: "K. Kiran Kumar",
   role: "AI Systems & Full-Stack SaaS Engineer",
   location: "Bangalore, India",
-  availability: "Available immediately · Full-time AI / Full-Stack roles (Bengaluru / Remote)",
+  availability:
+    "Available immediately · Full-time AI / Full-Stack roles (Bengaluru / Remote)",
   education: "B.Tech CSE (AI & ML) · SRM University-AP (2022–2026)",
   email: "kirankumarkotapuri100@gmail.com",
   github: "https://github.com/kirankotapuri",
@@ -47,10 +50,9 @@ export const PROFILE = {
 };
 
 export const HERO_FACTS = [
-  { value: "3", label: "Live systems" },
-  { value: "90s Lock", label: "Zero duplicate replies", subtext: "(osmida_conversation_lock)" },
-  { value: "Free-tier", label: "ML hosting" },
-  { value: "SRM-AP '26", label: "B.Tech CSE (AI & ML)" },
+  { value: "3", label: "Live Systems" },
+  { value: "90.31%", label: "Val Accuracy" },
+  { value: "RLS", label: "Tenant Isolation" },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -59,6 +61,7 @@ export const PROJECTS: ProjectItem[] = [
     number: "01",
     badge: "B2B SaaS · Flagship",
     title: "Osmida Real Estate AI (B2B SaaS)",
+    roleLine: "Role: Solo Build (Architecture, ML, Frontend, Deployment)",
     hook: "A multi-tenant WhatsApp AI SaaS with PostgreSQL RLS isolation, n8n LangChain + pgvector RAG, and an AI Lead Coach with deterministic playbook fallback.",
     liveUrl: "https://realestate.osmida.com",
     liveLabel: "realestate.osmida.com",
@@ -73,6 +76,8 @@ export const PROJECTS: ProjectItem[] = [
         label: "Postgres lock",
         value: "90s Lock",
         subtext: "(osmida_conversation_lock)",
+        codeUrl:
+          "https://github.com/kirankotapuri/osmida-real-estate-ai/blob/main/supabase/migrations/osmida_conversation_lock.sql",
       },
       {
         label: "Tenant isolation",
@@ -87,9 +92,10 @@ export const PROJECTS: ProjectItem[] = [
       "Next.js + Recharts",
     ],
     deepDive: [
-      "Enforced multi-tenant isolation across osmida_clients, re_buyer_leads, and re_site_visits via PostgreSQL RLS policies and @supabase/ssr RBAC middleware.",
-      "Orchestrated WhatsApp Cloud API webhooks through n8n's LangChain agent nodes backed by PGVector RAG, Postgres Chat Memory, and a 4s buffer (osmida_message_buffer) / 90s lock (osmida_conversation_lock).",
-      "Built an AI Lead Coach API (/api/ai/lead-coach) returning buyer_intent, key_gap, and closing_tips with a deterministic Smart Playbook fallback, plus Recharts analytics and visit-reminder crons.",
+      "Eliminated duplicate/racing LLM replies under burst WhatsApp traffic using a 4s debounce buffer (osmida_message_buffer) and 90s lock (osmida_conversation_lock).",
+      "Guaranteed zero cross-tenant data leakage across osmida_clients, re_buyer_leads, and re_site_visits via PostgreSQL RLS policies and @supabase/ssr RBAC middleware.",
+      "Automated multi-lingual lead qualification through n8n LangChain agent nodes backed by PGVector RAG, Postgres Chat Memory, and Whisper voice-note transcription.",
+      "Shipped an AI Lead Coach API (/api/ai/lead-coach) with deterministic Smart Playbook fallback, Recharts 3.9 analytics, and automated visit-reminder crons.",
     ],
     techStack: [
       "Next.js 16",
@@ -117,6 +123,7 @@ export const PROJECTS: ProjectItem[] = [
     number: "02",
     badge: "ML Engineering · Computer Vision",
     title: "DeepfakeForensic AI",
+    roleLine: "Role: Solo Build (Architecture, ML, Frontend, Deployment)",
     hook: "An end-to-end deepfake detection system solving cross-dataset generalization and the Diffusion Gap with a 3-branch 2D FFT Radial Frequency Adapter.",
     liveUrl:
       "https://deepfake-detection-project-6bg2u3au8-kirankotapuris-projects.vercel.app",
@@ -135,9 +142,10 @@ export const PROJECTS: ProjectItem[] = [
       "GradCAM + Verdict",
     ],
     deepDive: [
-      "Built browser-side HTML5 keyframe extraction (up to 12 frames from 250 MB videos, ~500 KB payload) feeding a batched [N, 3, 224, 224] FastAPI + PyTorch pipeline (3–5× faster CPU inference).",
-      "Solved the Diffusion Gap (where GAN-trained CLIP collapsed to 0.1579 AUC) via RadialFrequencyExtractor (32-bin azimuthal 2D FFT) and DiffusionAwareFusionClassifier, reaching 90.31% val accuracy (+8.7% F1 scalar fusion gain).",
-      "Served selective ResNet50 GradCAM (layer4[-1]) and 128×128 inferno 2D FFT spectra via Hugging Face Hub caching, Docker, and Cloudflare Tunnel with free-tier ML hosting.",
+      "Closed the diffusion gap: 0.1579 AUC to 90.31% validation accuracy by adding a 2D FFT branch (RadialFrequencyExtractor + DiffusionAwareFusionClassifier).",
+      "Boosted cross-dataset F1 by +8.7% over attention fusion via L2-normalized scalar fusion across frozen CLIP ViT-B/32 and ResNet50 embeddings.",
+      "Cut video upload payloads from 250 MB to ~500 KB using browser-side HTML5 keyframe extraction (12 frames) with 3–5× faster batched CPU inference.",
+      "Served selective ResNet50 GradCAM (layer4[-1]) and 128×128 inferno 2D FFT spectra via Hugging Face Hub caching, Docker, and Cloudflare Tunnel.",
     ],
     techStack: [
       "PyTorch",
@@ -165,6 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     number: "03",
     badge: "Platform Architecture · 3-Portal SaaS",
     title: "Osmida Home Services (Multi-Portal Platform)",
+    roleLine: "Role: Solo Build (Architecture, ML, Frontend, Deployment)",
     hook: "A 3-portal Nellore home-services platform with deterministic locality-to-hub dispatch, scrypt-hardened Partner PWA, Razorpay, and AI ops tools.",
     liveUrl: "https://home.osmida.com",
     liveLabel: "home.osmida.com",
@@ -183,9 +192,10 @@ export const PROJECTS: ProjectItem[] = [
       "Admin Ops + AI Triage",
     ],
     deepDive: [
-      "Architected 3 Next.js 16 portals (Customer, Partner PWA, Admin Ops) across 30 API routes with deterministic locality-to-hub partner matching (lib/partnerMatching.ts).",
-      "Hardened Partner auth with scrypt PIN hashing, timing-safe comparison, signed 12h HttpOnly SameSite=Strict cookies, DB-backed lockouts, and OTP redaction.",
-      "Integrated Razorpay orders, payment links, and signature verification, MSG91 SMS, WhatsApp Cloud API, Resend, FCM Web Push, and Anthropic AI ops tools (intent parsing, complaint triage) with deterministic fallbacks.",
+      "Automated end-to-end service dispatch across 3 Next.js 16 portals (Customer, Partner PWA, Admin Ops) and 30 API routes using locality-to-hub partner matching.",
+      "Eliminated partner impersonation and OTP leaks using scrypt PIN hashing, timing-safe checks, 12h HttpOnly SameSite=Strict cookies, and DB-backed lockouts.",
+      "Enabled online & cash settlements via Razorpay orders, payment links, and signature verification alongside MSG91, WhatsApp Cloud API, Resend, and FCM alerts.",
+      "Accelerated ops triage using Anthropic AI intent parsing and complaint triage with deterministic rule-based fallbacks.",
     ],
     techStack: [
       "Next.js 16",

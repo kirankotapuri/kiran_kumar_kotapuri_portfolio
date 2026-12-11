@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -39,7 +38,7 @@ export function HeroSection() {
   }, [prefersReducedMotion]);
 
   return (
-    <section className="relative overflow-hidden py-16 lg:py-20">
+    <section className="relative overflow-hidden py-16 lg:py-24">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -47,28 +46,10 @@ export function HeroSection() {
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="mb-6 flex flex-col items-center gap-4">
-            <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-line-strong bg-card">
-              <Image
-                src={PROFILE.avatarUrl}
-                alt={PROFILE.name}
-                fill
-                sizes="80px"
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1 text-xs font-medium text-mute">
-              <span className="h-2 w-2 rounded-full bg-green" />
-              <span className="text-green">Open to roles</span>
-              <span className="text-faint">·</span>
-              <span>{PROFILE.name}</span>
-            </div>
-          </div>
-
           <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-            I build live AI systems and{" "}
-            <span className="text-blue">multi-tenant SaaS</span> platforms.
+            I build AI systems and{" "}
+            <span className="text-blue">multi-tenant SaaS</span> for Real Estate
+            &amp; ML.
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mute sm:text-lg">
@@ -107,18 +88,13 @@ export function HeroSection() {
           </div>
 
           {/* Row of verifiable facts */}
-          <div className="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-5 border-t border-line pt-6 sm:grid-cols-4">
+          <div className="mx-auto mt-10 grid max-w-xl grid-cols-1 gap-5 border-t border-line pt-6 sm:grid-cols-3">
             {HERO_FACTS.map((fact) => (
               <div key={fact.label} className="text-center">
-                <p className="font-mono text-base font-semibold text-ink sm:text-lg">
+                <p className="font-mono text-lg font-semibold text-ink sm:text-xl">
                   {fact.value}
                 </p>
                 <p className="mt-0.5 text-xs text-mute">{fact.label}</p>
-                {fact.subtext && (
-                  <p className="mt-0.5 font-mono text-xs text-faint">
-                    {fact.subtext}
-                  </p>
-                )}
               </div>
             ))}
           </div>

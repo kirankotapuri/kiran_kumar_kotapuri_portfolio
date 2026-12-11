@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
 import { PROFILE } from "@/data/portfolio";
 
@@ -48,9 +48,10 @@ export function Navbar() {
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-btn px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+            download="Kiran_Kumar_Kotapuri_Resume.pdf"
+            className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium text-mute transition-colors hover:text-ink"
           >
-            <FileText className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" />
             <span>Resume</span>
           </a>
           <a

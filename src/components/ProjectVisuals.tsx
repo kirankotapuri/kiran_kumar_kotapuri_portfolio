@@ -19,7 +19,7 @@ export function RealEstateVisual() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="rounded-xl bg-raised p-6 sm:p-8">
+    <div className="rounded-xl bg-raised p-7 sm:p-9">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex items-center gap-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-green" />
@@ -39,8 +39,8 @@ export function RealEstateVisual() {
         </button>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-3">
-        <div className="rounded-lg bg-card p-5">
+      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="min-h-[175px] rounded-lg bg-card p-6">
           <div className="flex items-center justify-between text-xs text-faint">
             <span>Concurrency Guard</span>
             <Lock className="h-3.5 w-3.5 text-re" />
@@ -114,8 +114,16 @@ export function DeepfakeVisual() {
             RadialFrequencyExtractor · 2D FFT
           </span>
         </div>
-        <span className="rounded bg-df/12 px-2.5 py-1 font-mono text-xs text-df">
-          v2 Fusion: 90.31% acc
+        <span className="inline-flex items-center gap-2 rounded bg-green/12 px-2.5 py-1 text-xs font-medium text-green">
+          <span className="relative flex h-2 w-2">
+            <span
+              className={`absolute inline-flex h-full w-full rounded-full bg-green opacity-75 ${
+                prefersReducedMotion ? "" : "animate-ping"
+              }`}
+            />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-green" />
+          </span>
+          <span>Backend Online</span>
         </span>
       </div>
 
@@ -190,6 +198,25 @@ export function DeepfakeVisual() {
               <span className="text-faint">CPU batching</span>
               <span className="font-mono text-ink">3–5× speedup</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Cross-Dataset Results Table */}
+      <div className="mt-4 rounded-lg bg-card p-3.5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-faint">
+          Cross-Dataset Results Table
+        </p>
+        <div className="mt-2 divide-y divide-line text-xs">
+          <div className="flex items-center justify-between py-1.5">
+            <span className="font-medium text-ink">CLIP</span>
+            <span className="font-mono text-mute">
+              77.08% (Celeb-DF → UADFV)
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-1.5">
+            <span className="font-medium text-ink">ResNet50</span>
+            <span className="font-mono text-mute">0.524 ± 0.028</span>
           </div>
         </div>
       </div>

@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   ArrowRight,
   X,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
 import { PROJECT_DOT_CLASS, type ProjectAccentKey, type ProjectItem } from "@/data/portfolio";
@@ -46,7 +48,13 @@ const ACCENT_STYLES: Record<
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [archModalOpen, setArchModalOpen] = useState(false);
+  const [showAllBullets, setShowAllBullets] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  const visibleBullets = showAllBullets
+    ? project.deepDive
+    : project.deepDive.slice(0, 2);
+  const hiddenCount = Math.max(0, project.deepDive.length - 2);
 
   const accent = ACCENT_STYLES[project.accentKey];
   const dotClass = PROJECT_DOT_CLASS[project.accentKey];
@@ -111,7 +119,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           Engineering Deep Dive
         </h4>
         <ul className="mt-3.5 space-y-3">
-          {project.deepDive.map((bullet, idx) => (
+          {visibleBullets.map((bullet, idx) => (
             <motion.li
               key={idx}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
@@ -125,6 +133,26 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </motion.li>
           ))}
         </ul>
+
+        {hiddenCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowAllBullets((v) => !v)}
+            className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-blue transition-colors hover:underline"
+          >
+            {showAllBullets ? (
+              <>
+                <ChevronUp className="h-3.5 w-3.5" />
+                <span>Show less</span>
+              </>
+            ) : (
+              <>
+                <ChevronDown className="h-3.5 w-3.5" />
+                <span>Show {hiddenCount} more</span>
+              </>
+            )}
+          </button>
+        )}
 
         {project.id === "home-services" && (
           <p className="mt-4 text-xs leading-relaxed text-mute">
@@ -164,7 +192,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45 }}
         className={`surface-card scroll-mt-24 rounded-2xl border-t-2 ${accent.topBorder} ${
-          isFlagship ? "p-7 sm:p-10" : "p-6 sm:p-8"
+          isFlagship ? "p-8 sm:p-11" : "p-6 sm:p-8"
         }`}
       >
         {/* Header Row */}
@@ -188,6 +216,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             >
               {project.title}
             </h3>
+            <p className="mt-1.5 text-xs font-bold text-ink">
+              {project.roleLine}
+            </p>
             <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mute">
               {project.hook}
             </p>
@@ -228,13 +259,27 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           {project.metrics.map((metric) => (
             <div key={metric.label}>
               <p className="text-xs text-faint">{metric.label}</p>
-              <p
-                className={`mt-1 font-mono font-semibold text-ink ${
-                  isFlagship ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
-                }`}
-              >
-                {metric.value}
-              </p>
+              <div className="mt-1 flex items-center gap-2">
+                <p
+                  className={`font-mono font-semibold text-ink ${
+                    isFlagship ? "text-3xl sm:text-4xl" : "text-lg sm:text-xl"
+                  }`}
+                >
+                  {metric.value}
+                </p>
+                {metric.codeUrl && (
+                  <a
+                    href={metric.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View osmida_conversation_lock.sql on GitHub"
+                    aria-label="View osmida_conversation_lock.sql on GitHub"
+                    className="inline-flex items-center text-blue transition-colors hover:text-ink"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
               {metric.subtext && (
                 <p className="mt-0.5 font-mono text-xs text-faint">
                   {metric.subtext}

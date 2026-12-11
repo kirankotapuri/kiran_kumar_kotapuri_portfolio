@@ -17,7 +17,7 @@ export default function Home() {
         <HeroSection />
 
         {/* Flagship Projects Showroom */}
-        <section id="projects" className="border-t border-line py-16 lg:py-20">
+        <section id="projects" className="border-t border-line py-16 lg:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-faint">
