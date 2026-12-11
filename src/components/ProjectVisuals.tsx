@@ -48,7 +48,7 @@ export function RealEstateVisual() {
             <Lock className="h-3.5 w-3.5 text-[#3B82F6]" />
           </div>
           <p className="mt-2 font-mono text-sm font-semibold text-[#F9FAFB]">
-            Postgres Row-Level Lock (90s)
+            PG Conversation Lock (90s)
           </p>
           <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#0B0F19]">
             <motion.div
@@ -63,7 +63,7 @@ export function RealEstateVisual() {
             />
           </div>
           <p className="mt-2.5 font-mono text-xs text-[#9CA3AF]">
-            (osmida_conversation_lock)
+            (Table: osmida_conversation_lock)
           </p>
         </div>
 
@@ -76,10 +76,10 @@ export function RealEstateVisual() {
             &ldquo;3BHK Indiranagar, budget 2.8Cr&rdquo;
           </p>
           <p className="mt-3 font-mono text-xs text-[#3B82F6]">
-            hi-IN → Dynamic Prompt (EN)
+            4s Buffer · hi-IN → EN
           </p>
           <p className="mt-1 font-mono text-xs text-[#9CA3AF]">
-            (osmida_message_buffer)
+            (Table: osmida_message_buffer)
           </p>
         </div>
 

@@ -197,8 +197,8 @@ export function HeroSection() {
                     <p className="mt-1 font-mono text-lg font-semibold text-[#10B981]">
                       12 langs
                     </p>
-                    <p className="mt-0.5 text-xs text-[#9CA3AF]">
-                      Multi-lingual voice
+                    <p className="mt-0.5 font-mono text-xs text-[#9CA3AF]">
+                      (osmida_message_buffer)
                     </p>
                   </div>
                 </div>

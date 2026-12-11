@@ -38,9 +38,9 @@ export const PROFILE = {
 };
 
 export const HERO_FACTS = [
-  { value: "3", label: "Live Systems" },
+  { value: "3", label: "Live systems" },
   { value: "90s Lock", label: "Zero duplicate replies", subtext: "(osmida_conversation_lock)" },
-  { value: "Free-tier", label: "ML inference hosting" },
+  { value: "Free-tier", label: "ML hosting" },
   { value: "SRM-AP '26", label: "B.Tech CSE (AI & ML)" },
 ];
 
