@@ -12,6 +12,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
+import { AnimatedStatValue } from "./AnimatedStatValue";
 import { PROJECT_DOT_CLASS, type ProjectAccentKey, type ProjectItem } from "@/data/portfolio";
 import { MermaidDiagram } from "./MermaidDiagram";
 import {
@@ -302,13 +303,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <div key={metric.label}>
               <p className="text-xs text-faint">{metric.label}</p>
               <div className="mt-1 flex items-center gap-2">
-                <p
+                <AnimatedStatValue
+                  value={metric.value}
                   className={`font-mono font-semibold text-ink ${
                     isFlagship ? "text-3xl sm:text-4xl" : "text-lg sm:text-xl"
                   }`}
-                >
-                  {metric.value}
-                </p>
+                />
                 {metric.codeUrl && (
                   <a
                     href={metric.codeUrl}

@@ -15,7 +15,7 @@ export default function Home() {
       <StickyProjectIndex />
       <BackToTop />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <HeroSection />
 
         {/* Flagship Projects Showroom */}

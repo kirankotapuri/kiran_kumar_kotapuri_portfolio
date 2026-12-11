@@ -15,6 +15,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
+import { AnimatedStatValue } from "./AnimatedStatValue";
 import { HERO_FACTS, PROFILE } from "@/data/portfolio";
 
 export function HeroSection() {
@@ -41,25 +42,35 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden pt-12 pb-16 lg:pt-16 lg:pb-24">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+        <div className="mx-auto max-w-3xl text-center">
+          <motion.h1
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.06, ease: "easeOut" }}
+            className="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl lg:leading-[1.08]"
+          >
             I build AI systems and{" "}
             <span className="text-blue">multi-tenant SaaS</span> for Real Estate
             &amp; ML.
-          </h1>
+          </motion.h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mute sm:text-lg">
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.14, ease: "easeOut" }}
+            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mute sm:text-lg"
+          >
             Full-Stack Engineer specializing in LLM orchestration, PyTorch,
             Next.js, and Supabase.
-          </p>
+          </motion.p>
 
           {/* Clear 3-tier button hierarchy */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.22, ease: "easeOut" }}
+            className="mt-7 flex flex-wrap items-center justify-center gap-4"
+          >
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-lg bg-btn px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
@@ -87,26 +98,32 @@ export function HeroSection() {
               <span>GitHub</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-faint" />
             </a>
-          </div>
+          </motion.div>
 
           {/* Row of verifiable facts */}
-          <div className="mx-auto mt-8 grid max-w-xl grid-cols-1 gap-5 border-t border-line pt-5 sm:grid-cols-3">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.28, ease: "easeOut" }}
+            className="mx-auto mt-8 grid max-w-xl grid-cols-1 gap-5 border-t border-line pt-5 sm:grid-cols-3"
+          >
             {HERO_FACTS.map((fact) => (
               <div key={fact.label} className="text-center">
-                <p className="font-mono text-lg font-semibold text-ink sm:text-xl">
-                  {fact.value}
-                </p>
+                <AnimatedStatValue
+                  value={fact.value}
+                  className="font-mono text-lg font-semibold text-ink sm:text-xl"
+                />
                 <p className="mt-0.5 text-xs text-mute">{fact.label}</p>
               </div>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Split-Screen Hero Dashboard (Raised #172033, Border #26324A, single glow on active step) */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
+          transition={{ duration: 0.4, delay: 0.35, ease: "easeOut" }}
           className="mt-12"
         >
           <div className="overflow-hidden rounded-2xl border border-line bg-raised">
@@ -134,9 +151,9 @@ export function HeroSection() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-faint">
                       Next.js Tenant Dashboard
                     </p>
-                    <h3 className="mt-0.5 text-base font-semibold text-ink">
+                    <p className="mt-0.5 text-base font-semibold text-ink">
                       Live Orchestration &amp; Lock Telemetry
-                    </h3>
+                    </p>
                   </div>
                   <span className="rounded-md bg-green/12 px-2.5 py-1 font-mono text-xs text-green">
                     0 duplicate replies
