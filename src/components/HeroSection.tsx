@@ -336,49 +336,32 @@ export function HeroSection() {
                 </button>
               </div>
 
-              <div className="mt-5 flex aspect-video flex-col items-center justify-center rounded-xl bg-raised p-6 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-btn/20 text-blue">
-                  <Play className="h-6 w-6 fill-current" />
+              <div className="mt-5 overflow-hidden rounded-xl border border-line bg-bg">
+                <div className="aspect-video w-full">
+                  <iframe
+                    src={PROFILE.demoEmbedUrl}
+                    title="Kiran Kotapuri — 2-Minute Architecture Walkthrough"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="h-full w-full"
+                  />
                 </div>
-                {PROFILE.demoVideoUrl ? (
-                  <>
-                    <p className="mt-4 text-sm font-medium text-ink">
-                      Watch the 2-minute live walkthrough
-                    </p>
-                    <p className="mt-1.5 max-w-md text-xs text-mute">
-                      Covers the 4s message buffer, 90s Postgres lock, 2D FFT
-                      spectral pipeline, and 3-portal dispatch flow.
-                    </p>
-                    <a
-                      href={PROFILE.demoVideoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-btn px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
-                    >
-                      <span>Watch Loom Walkthrough</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-4 text-sm font-medium text-ink">
-                      2-Min Loom Walkthrough — Recording Today
-                    </p>
-                    <p className="mt-1.5 max-w-md text-xs leading-relaxed text-mute">
-                      Covers the 4s message buffer, 90s Postgres lock, 2D FFT
-                      spectral pipeline, and 3-portal dispatch flow. Meanwhile,
-                      explore the live deployments below.
-                    </p>
-                    <a
-                      href="#projects"
-                      onClick={() => setDemoOpen(false)}
-                      className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-btn px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
-                    >
-                      <span>Explore Live Systems</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                  </>
-                )}
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-mute">
+                <span>
+                  Covers the 4s message buffer, 90s Postgres lock, 2D FFT
+                  spectral pipeline, and 3-portal dispatch flow.
+                </span>
+                <a
+                  href={PROFILE.demoVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-blue transition-colors hover:underline"
+                >
+                  <span>Open on YouTube</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
             </motion.div>
           </motion.div>

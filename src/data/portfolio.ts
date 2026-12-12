@@ -51,7 +51,8 @@ export const PROFILE = {
   website: "https://kirankotapuri.vercel.app",
   avatarUrl: "/kiran-profile.jpg",
   resumeUrl: "/resume.pdf",
-  demoVideoUrl: "", // Paste your 2-min Loom / YouTube share URL once recorded
+  demoVideoUrl: "https://youtu.be/UoDCfrdsIRk",
+  demoEmbedUrl: "https://www.youtube-nocookie.com/embed/UoDCfrdsIRk?autoplay=1&rel=0",
 };
 
 export const HERO_FACTS = [
