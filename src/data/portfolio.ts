@@ -43,7 +43,7 @@ export const PROFILE = {
   role: "AI Systems & Full-Stack SaaS Engineer",
   location: "Bangalore, India",
   availability:
-    "Available immediately · Full-time AI / Full-Stack roles (Bengaluru / Remote)",
+    "Available for Remote Roles · Full-time AI / Full-Stack (Bengaluru / Remote)",
   education: "B.Tech CSE (AI & ML) · SRM University-AP (2022–2026)",
   email: "kirankumarkotapuri100@gmail.com",
   github: "https://github.com/kirankotapuri",

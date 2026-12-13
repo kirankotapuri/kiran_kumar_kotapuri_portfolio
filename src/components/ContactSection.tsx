@@ -40,7 +40,7 @@ export function ContactSection() {
         >
           <span className="inline-flex items-center gap-2 rounded-full bg-green/12 px-3.5 py-1 text-xs font-medium text-green">
             <MapPin className="h-3.5 w-3.5" />
-            <span>Bangalore · Open to AI &amp; Full-Stack Roles</span>
+            <span>Bangalore · Available for Remote Roles</span>
           </span>
 
           <h2 className="mt-5 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
